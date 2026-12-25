@@ -1,4 +1,4 @@
-# React + Vite features/feature2
+# React + Vite features/feature2 upatd
 
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
