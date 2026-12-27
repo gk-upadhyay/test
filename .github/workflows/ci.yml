@@ -30,7 +30,7 @@ jobs:
 
       # Run tests (CI=true stops React from waiting for user input)
       - name: Run tests
-        run: npm lint
+        run: npm run lint
         env:
           CI: true
 
