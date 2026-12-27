@@ -1,0 +1,39 @@
+name: React CI
+
+# 1. Triggers: When should this run?
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+# 2. Jobs: What should GitHub do?
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Download your repository code into the GitHub runner
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # Set up Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      # Install dependencies cleanly
+      - name: Install dependencies
+        run: npm ci
+
+      # Run tests (CI=true stops React from waiting for user input)
+      - name: Run tests
+        run: npm test -- --watchAll=false
+        env:
+          CI: true
+
+      # Build the app to ensure there are no compilation errors
+      - name: Build app
+        run: npm run build
